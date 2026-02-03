@@ -1,0 +1,99 @@
+<?php
+session_start();
+
+// Protect page: only accessible if logged in
+if(!isset($_SESSION['loggedIn']) || $_SESSION['loggedIn'] !== true){
+    header("Location: login.php");
+    exit();
+}
+
+// Prevent browser caching
+header("Cache-Control: no-cache, no-store, must-revalidate");
+header("Pragma: no-cache");
+header("Expires: 0");
+?>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lost & Found</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu" aria-label="menu" id="menuButton">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- SIDE MENU -->
+  <nav class="side-menu" id="sideMenu">
+    <button class="close-btn" id="closeMenu">&larr;</button>
+    <div class="side-item">List of Lost</div>
+    <div class="side-item">List of Found</div>
+    <div class="side-item">Customer Service</div>
+    <a class="side-item" href="../login.html">Log Out</a>
+  </nav>
+
+  <!-- CENTER CONTENT -->
+<form class="center-area" onsubmit="return false;">
+
+  <div class="buttons">
+    <button class="pill" id="lostBtn" type="button">Report</button>
+  </div>
+
+  <!-- FORM -->
+  <div id="lostForm" class="form-section">
+    <h2>Report Lost / Found</h2>
+
+    <input type="text" id="lostName" placeholder="Name" required>
+    <input type="text" id="lostStrand" placeholder="Strand" required>
+    <input type="text" id="lostContact" placeholder="Contact Number / Email" required>
+    
+    <div class="radio-group">
+      <label>
+        <input type="radio" name="lostStatus" value="lost" required>
+        Lost
+      </label>
+      <label>
+        <input type="radio" name="lostStatus" value="found">
+        Found
+      </label>
+    </div>
+
+    <input type="text" id="lostItem" placeholder="Item" required>
+
+    <div class="build-group" id="buildingGroup">
+      <label>
+        <input type="radio" name="building" value="main" required>
+        Main
+      </label>
+      <label>
+        <input type="radio" name="building" value="annex1">
+        Annex 1
+      </label>
+      <label>
+        <input type="radio" name="building" value="annex2">
+        Annex 2
+      </label>
+    </div>
+
+    <textarea id="lostDescription" placeholder="Description"></textarea>
+    <input type="text" id="lostLastSeen" placeholder="Last Seen">
+
+    <button class="submit-btn" id="submitLost" type="submit">Submit</button>
+  </div>
+      <button class="pill" id="foundBtn" type="button">Found</button>
+
+    <div id="lostItemsContainer"></div>
+    <div id="foundItemsContainer"></div>
+</form>
+  <script src="student.js"></script>
+</body>
+</html>

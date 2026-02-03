@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <form id="registerForm" class="container" method="POST" action="send.php">
+    <div class="back"><a href="../login.html">←</a></div>
+
+    <div class="toggle" id="roleToggle">
+      <div class="toggle-indicator"></div>
+      <button class="active" data-role="student" type="button">Student</button>
+      <button data-role="admin" type="button">Administrator</button>
+    </div>
+
+    <div class="field">
+      <input name="fullname" id="fullname" type="text" placeholder="Full Name" />
+    </div>
+
+    <div class="field">
+      <input name="username" id="username" type="text" placeholder="Username" />
+    </div>
+
+    <div class="field collapsible" id="studentNumberField">
+      <input name="studentNo" id="studentNo" type="text" placeholder="Student No." />
+    </div>
+
+    <div class="field collapsible" id="strandField">
+      <input name="strand" id="strand" type="text" placeholder="Strand" />
+    </div>
+
+    <div class="field">
+      <input name="mobile" id="mobile" type="text" inputmode="numeric" pattern="\d*" maxlength="11" placeholder="Mobile Number" />
+    </div>
+
+    <div class="field">
+      <input name="password" id="password" class="pw" type="password" placeholder="Password" minlength="6" required/>
+      <button class="pw-toggle" type="button" aria-pressed="false">Show</button>
+    </div>
+
+    <div class="field">
+      <input name="confirmPassword" id="confirmPassword" class="pw" type="password" placeholder="Confirm Password" minlength="6" required/>
+      <button class="pw-toggle" type="button" aria-pressed="false">Show</button>
+    </div>
+
+    <p class="error" id="errorMsg"></p>
+
+    <button class="confirm-btn" id="confirmBtn" type="submit">Confirm</button>
+  </form>
+
+  <script src="script.js"></script>
+</body>
+</html>
